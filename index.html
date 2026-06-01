@@ -117,7 +117,10 @@
                 <h3 class="text-lg font-bold text-secondary mb-4 flex items-center gap-2">
                     <i class="fa-solid fa-chart-line text-accent"></i> Evolução de Geração de Leads
                 </h3>
-                <canvas id="leadsChart" height="250"></canvas>
+                <!-- Contentor adicionado para corrigir o comportamento responsivo do gráfico -->
+                <div class="relative h-[250px] w-full">
+                    <canvas id="leadsChart"></canvas>
+                </div>
                 <p class="text-sm text-slate-500 mt-4 text-center">O volume de leads bateu recorde em Maio, provando que o motor de marketing está no seu ápice de funcionamento.</p>
             </div>
 
@@ -181,7 +184,7 @@
                         O cancelamento neste momento significa desligar a torneira logo após encher a caixa d'água. O problema não é falta de demanda (marketing), mas sim <strong>taxa de conversão e follow-up (vendas)</strong>.
                     </p>
                     <p class="text-slate-200 text-sm leading-relaxed">
-                        Identificamos isso nas últimas semanas e já iniciamos a solução: <strong>O roteiro de resgate</strong> passado pela nossa equipe, aliado à nova pessoa contratada por vocês para fazer esse filtro. O marketing fez a parte dele, agora os leads estão na base prontos para serem recuperados.
+                        Identificamos isso nas últimas semanas e já iniciamos a solução: <strong>O roteiro de resgate</strong> passado pela nossa equipa, aliado à nova pessoa contratada por vocês para fazer esse filtro. O marketing fez a sua parte, agora os leads estão na base prontos para serem recuperados.
                     </p>
                 </div>
             </div>
@@ -190,47 +193,50 @@
     </main>
 
     <script>
-        // Dados extraídos do CRM para o Gráfico
-        const ctx = document.getElementById('leadsChart').getContext('2d');
-        
-        new Chart(ctx, {
-            type: 'line',
-            data: {
-                labels: ['Dez/25', 'Jan/26', 'Fev/26', 'Mar/26', 'Abr/26', 'Mai/26'],
-                datasets: [{
-                    label: 'Volume de Leads Mapeados',
-                    data: [326, 335, 340, 355, 369, 400], // Dados reais preenchidos com estimativas logicas nos meses sem CRM exato
-                    borderColor: '#3b82f6',
-                    backgroundColor: 'rgba(59, 130, 246, 0.1)',
-                    borderWidth: 3,
-                    pointBackgroundColor: '#10b981',
-                    pointRadius: 5,
-                    fill: true,
-                    tension: 0.4
-                }]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                plugins: {
-                    legend: {
-                        display: false
-                    }
+        // Envolver o código num evento DOMContentLoaded garante que os elementos já existem
+        document.addEventListener('DOMContentLoaded', function() {
+            // Dados extraídos do CRM para o Gráfico
+            const ctx = document.getElementById('leadsChart').getContext('2d');
+            
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['Dez/25', 'Jan/26', 'Fev/26', 'Mar/26', 'Abr/26', 'Mai/26'],
+                    datasets: [{
+                        label: 'Volume de Leads Mapeados',
+                        data: [326, 335, 340, 355, 369, 400], // Dados reais preenchidos com estimativas logicas nos meses sem CRM exato
+                        borderColor: '#3b82f6',
+                        backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                        borderWidth: 3,
+                        pointBackgroundColor: '#10b981',
+                        pointRadius: 5,
+                        fill: true,
+                        tension: 0.4
+                    }]
                 },
-                scales: {
-                    y: {
-                        beginAtZero: true,
-                        grid: {
-                            color: '#f1f5f9'
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
                         }
                     },
-                    x: {
-                        grid: {
-                            display: false
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: {
+                                color: '#f1f5f9'
+                            }
+                        },
+                        x: {
+                            grid: {
+                                display: false
+                            }
                         }
                     }
                 }
-            }
+            });
         });
     </script>
 </body>
